@@ -1,0 +1,58 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "LEXUSHubLoader"
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 250, 0, 50)
+frame.Position = UDim2.new(0.5, -125, 0.5, -25)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 20)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Text = "LEXUS HUB - Loading... 60s"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 16
+title.Parent = frame
+
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.9, 0, 0, 12)
+barBG.Position = UDim2.new(0.05, 0, 0.6, 0)
+barBG.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+barBG.BorderSizePixel = 0
+barBG.Parent = frame
+
+local cornerBG = Instance.new("UICorner")
+cornerBG.Parent = barBG
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0, 0, 1, 0)
+bar.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+bar.BorderSizePixel = 0
+bar.Parent = barBG
+
+local cornerBar = Instance.new("UICorner")
+cornerBar.Parent = bar
+
+local totalTime = 60
+
+for i = totalTime, 0, -1 do
+	title.Text = "LEXUS HUB - Loading... " .. i .. "s"
+
+	local progress = (totalTime - i) / totalTime
+	bar.Size = UDim2.new(progress, 0, 1, 0)
+
+	task.wait(1)
+end
+
+title.Text = "LEXUS HUB - Loaded!"
+bar.Size = UDim2.new(1, 0, 1, 0)
+
+task.wait(1)
+gui:Destroy()
